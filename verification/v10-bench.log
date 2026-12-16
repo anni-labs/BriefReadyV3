@@ -1,0 +1,54 @@
+
+> briefready@10.0.0 benchmark
+> node qa/benchmark.cjs
+
+{
+  "node": "v26.15.0",
+  "rules": {
+    "requests": 54,
+    "legacy": {
+      "right": 509,
+      "checks": 509,
+      "full": 42,
+      "requests": 42,
+      "wrongConfirmedChecks": 0
+    },
+    "frozen": {
+      "labelsMatched": 37,
+      "predicted": 37,
+      "expected": 37,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "perfect": 12,
+      "requests": 12,
+      "unmatchedConfirmed": 0,
+      "conflicts": 2,
+      "detected": 2,
+      "falseAlarms": 0
+    },
+    "byLanguage": {
+      "Hinglish": {
+        "total": 27,
+        "complete": 27
+      },
+      "English": {
+        "total": 27,
+        "complete": 27
+      }
+    },
+    "clauseCoverage": {
+      "covered": 243,
+      "clauses": 251,
+      "pct": 96.81
+    },
+    "evidence": {
+      "exact": 315,
+      "spans": 315
+    },
+    "latencyMs": {
+      "median": 1.435,
+      "p95": 8.277
+    }
+  },
+  "live": "Not run"
+}

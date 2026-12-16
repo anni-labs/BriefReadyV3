@@ -1,0 +1,152 @@
+
+> briefready@10.0.0 ci
+> npm test && node qa/smoke.cjs && node qa/browser.cjs && node qa/security.cjs && node qa/v81-browser.cjs && node qa/v81-layout.cjs && node qa/v83-scroll.cjs && node qa/v9-browser.cjs && node qa/v10-browser.cjs
+
+
+> briefready@10.0.0 test
+> node qa/core.cjs && node qa/product.cjs && node qa/v8-logic.cjs && node qa/v8-eval.cjs && node qa/worker.mjs && node qa/release.cjs && node qa/v81-logic.cjs && node qa/v81-worker.mjs && node qa/v9-cross-eval.cjs && node qa/v9-features.cjs && node --test qa/audit.cjs
+
+Original labelled 509 509 42 {
+  Hinglish: { requests: 21, ok: 21 },
+  English: { requests: 21, ok: 21 }
+}
+Original suite 14 14
+Original suite 6 6
+New unsupported AI cases 16
+Frozen exact one-to-one labels 37
+Project types, readiness, replies, criteria, change comparison, masking passed
+V8 logic, reply validation, calendar date, and scope change tests PASSED
+V8 Independent Holdout Evaluation: {"benchmark":"BriefReady V8 Independent Holdout (Synthetic)","requests":10,"completeRequests":10,"labelsMatched":46,"expectedLabels":46,"predictedPoints":46,"recallPct":100,"precisionPct":100,"unsupportedConfirmed":0,"exactSpans":48,"totalSpans":48,"evidenceValidityPct":100,"conflicts":{"detected":1,"target":1},"replyValidation":{"passed":15,"total":15,"accuracyPct":100},"scopeChanges":{"passed":3,"total":3},"latencyMs":{"median":1.332,"mean":6.869}}
+Worker HTTP status assertions 31 plus quota, masking and upstream invariants
+Worker rollover, safe upstream quota and timeout passed
+Static references, vendor bundle, rendering sinks and fixture hashes passed
+V8.1 independent logic 70 / 70 []
+V8.1 Worker health, headers, hostname, masking, redirects and output filtering passed
+Cross-dataset V9 summary: {
+  "benchmark": "BriefReady V9 Cross-Dataset Comparison",
+  "v83Original": {
+    "requestsPassed": 42,
+    "requestsTotal": 42,
+    "checksPassed": 509,
+    "checksTotal": 509,
+    "wrongConfirmed": 0,
+    "fakeAiCaught": "14/14"
+  },
+  "frozenBaseline": {
+    "requests": 12,
+    "labelsPassed": 37,
+    "labelsTotal": 37
+  },
+  "v8Holdout": {
+    "benchmark": "BriefReady V8 Independent Holdout (Synthetic)",
+    "requests": 10,
+    "completeRequests": 10,
+    "labelsMatched": 46,
+    "expectedLabels": 46,
+    "predictedPoints": 46,
+    "recallPct": 100,
+    "precisionPct": 100,
+    "unsupportedConfirmed": 0,
+    "exactSpans": 48,
+    "totalSpans": 48,
+    "evidenceValidityPct": 100,
+    "conflicts": {
+      "detected": 1,
+      "target": 1
+    },
+    "replyValidation": {
+      "passed": 15,
+      "total": 15,
+      "accuracyPct": 100
+    },
+    "scopeChanges": {
+      "passed": 3,
+      "total": 3
+    },
+    "latencyMs": {
+      "median": 1.332,
+      "mean": 6.869
+    }
+  },
+  "round3SetRaw": {
+    "requestsPassed": 67,
+    "requestsTotal": 68,
+    "checksPassed": 747,
+    "checksTotal": 748,
+    "wrongConfirmed": 0,
+    "exactFakeAiMatch": "15/22",
+    "fakeAiNoUnsupportedConfirmed": "22/22"
+  },
+  "round3SetAdapted": {
+    "requestsPassed": 68,
+    "requestsTotal": 68,
+    "checksPassed": 748,
+    "checksTotal": 748,
+    "wrongConfirmed": 0,
+    "adapterNotes": [
+      {
+        "id": "R3-01",
+        "adapterRule": "Legacy aggregate checklist.features -> dynamic scope feature conflict row (payments)"
+      }
+    ]
+  }
+}
+V9 Cross-Dataset Suite PASSED
+V9 feature & security tests: 62 / 62 []
+✔ mask reply history everywhere (10.793ms)
+✔ never silently omit selected projects (3.5082ms)
+✔ fare is not project budget (44.3582ms)
+✔ Website. Login nako. (3.1332ms)
+✔ Add login to the website. Actually forget login, use guest checkout only. (2.4743ms)
+✔ no duplicate outgoing questions (24.032ms)
+✔ no login in Hinglish (0.9948ms)
+✔ explicit budget retained (1.4907ms)
+✔ Audit example 1 · Make something nice for my business. (1.0778ms)
+✔ Audit example 2 · Website. Include online payments. Do not i (1.1807ms)
+✔ Audit example 3 · Build a portfolio website by Friday. (1.0923ms)
+✔ Audit example 4 · Website for Rs 45000. (0.8372ms)
+✔ Audit example 5 · Website. Final deadline Friday. Final dead (0.8913ms)
+✔ Audit example 6 · Website. Initially 5 pages. Now change to  (2.7524ms)
+✔ Audit example 7 · Website without login or online payments. (1.1924ms)
+✔ Audit example 8 · Make the website modern, fast and premium. (1.9883ms)
+✔ Audit example 9 · Bakery ke liye website chahiye. Login nahi (0.8908ms)
+✔ Audit example 10 · Mala dukanasathi website pahije. Login nak (0.8353ms)
+✔ Audit example 11 · Website. We discussed the background yeste (10.9804ms)
+✔ Audit example 12 · Logo. (0.8825ms)
+✔ Audit example 13 · Website. Add login. Add login. (0.801ms)
+✔ Audit example 14 · Build a complete banking app in 5 minutes  (1.3027ms)
+✔ Audit example 15 · Website. My train ticket cost Rs 2500. I l (0.7625ms)
+✔ Audit example 16 · Add login to the website. Actually forget  (1.1824ms)
+✔ Audit example 17 · Website. Customers can track orders using  (1.1123ms)
+✔ Audit example 18 · Project A: website for Rs 20000. Project B (0.8941ms)
+✔ masked intake only, with synthetic canaries in nested fields (1.0282ms)
+✔ large backups split into independently restorable files without omitted IDs (46.4946ms)
+✔ Marathi contrast and native-script negation (43.8005ms)
+✔ transport expense and separate project amount (0.8531ms)
+✔ AI preflight checks clause count and length before sending (1.7965ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.9117
+Chrome smoke passed 158.0.8127.109
+PDF demo 2 A4 pages, bounds checked
+Approval, comparison, restore confirm, undo, multiple rounds passed
+PDF long 3 A4 pages, bounds checked
+Private, draft recovery, keyboard drawer and responsive checks passed []
+Corrections, contradictions, custom snapshot, criterion changes, fonts and tests page passed
+Payload, consent, synthetic hybrid and escaping passed
+Invalid JSON, quota, offline and clear-during-request passed
+axe 1280 0 violations
+axe 375 0 violations
+V8.1 browser checks 30 / 30 []
+Workspace layouts 78 errors 0 []
+V8.3 cinematic scroll, transition, state preservation, routing, and responsive checks passed
+V9 complete E2E browser, PDF, Markdown, Print Spec, Multi-Project, Team Share & A11y suite PASSED
+Evidence navigation, revisions and project separation passed
+51 records retained after reload and download, import commit and failed-write rollback passed
+Offline form → client answers → round match → manual approval passed
+Private intake, masked preview, Marathi exclusion, edit notice, PDF and mobile passed
