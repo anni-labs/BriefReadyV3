@@ -1,0 +1,69 @@
+{
+  "benchmark": "BriefReady V9 Cross-Dataset Comparison",
+  "v83Original": {
+    "requestsPassed": 42,
+    "requestsTotal": 42,
+    "checksPassed": 509,
+    "checksTotal": 509,
+    "wrongConfirmed": 0,
+    "fakeAiCaught": "14/14"
+  },
+  "frozenBaseline": {
+    "requests": 12,
+    "labelsPassed": 37,
+    "labelsTotal": 37
+  },
+  "v8Holdout": {
+    "benchmark": "BriefReady V8 Independent Holdout (Synthetic)",
+    "requests": 10,
+    "completeRequests": 10,
+    "labelsMatched": 46,
+    "expectedLabels": 46,
+    "predictedPoints": 46,
+    "recallPct": 100,
+    "precisionPct": 100,
+    "unsupportedConfirmed": 0,
+    "exactSpans": 48,
+    "totalSpans": 48,
+    "evidenceValidityPct": 100,
+    "conflicts": {
+      "detected": 1,
+      "target": 1
+    },
+    "replyValidation": {
+      "passed": 15,
+      "total": 15,
+      "accuracyPct": 100
+    },
+    "scopeChanges": {
+      "passed": 3,
+      "total": 3
+    },
+    "latencyMs": {
+      "median": 1.332,
+      "mean": 6.869
+    }
+  },
+  "round3SetRaw": {
+    "requestsPassed": 67,
+    "requestsTotal": 68,
+    "checksPassed": 747,
+    "checksTotal": 748,
+    "wrongConfirmed": 0,
+    "exactFakeAiMatch": "15/22",
+    "fakeAiNoUnsupportedConfirmed": "22/22"
+  },
+  "round3SetAdapted": {
+    "requestsPassed": 68,
+    "requestsTotal": 68,
+    "checksPassed": 748,
+    "checksTotal": 748,
+    "wrongConfirmed": 0,
+    "adapterNotes": [
+      {
+        "id": "R3-01",
+        "adapterRule": "Legacy aggregate checklist.features -> dynamic scope feature conflict row (payments)"
+      }
+    ]
+  }
+}

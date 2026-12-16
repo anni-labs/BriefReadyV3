@@ -1,0 +1,229 @@
+[
+  [
+    "English",
+    "Need a website. No booking. Budget is Rs 5000.",
+    [
+      [
+        "deliverable",
+        "website"
+      ],
+      [
+        "exclusion",
+        "No booking"
+      ],
+      [
+        "budget",
+        "5000"
+      ]
+    ]
+  ],
+  [
+    "Hinglish",
+    "Admin login aur customer login chahiye. Payment nahi chahiye.",
+    [
+      [
+        "feature",
+        "Admin login"
+      ],
+      [
+        "feature",
+        "customer login"
+      ],
+      [
+        "exclusion",
+        "Payment nahi"
+      ]
+    ]
+  ],
+  [
+    "English",
+    "Build a mobile app. Push notifications are optional. Deadline is 5 March.",
+    [
+      [
+        "deliverable",
+        "mobile app"
+      ],
+      [
+        "feature",
+        "Push notifications",
+        "unclear"
+      ],
+      [
+        "date",
+        "5 March"
+      ]
+    ]
+  ],
+  [
+    "Hinglish",
+    "Booking chahiye. Budget 3000. Budget 6000.",
+    [
+      [
+        "feature",
+        "Booking"
+      ],
+      [
+        "budget",
+        "3000",
+        "unclear"
+      ],
+      [
+        "budget",
+        "6000",
+        "unclear"
+      ]
+    ]
+  ],
+  [
+    "English",
+    "SaaS with role-based permissions. I will provide content.",
+    [
+      [
+        "deliverable",
+        "SaaS"
+      ],
+      [
+        "feature",
+        "permissions"
+      ],
+      [
+        "responsibility",
+        "content"
+      ]
+    ]
+  ],
+  [
+    "English",
+    "Online store with cart and checkout. No login.",
+    [
+      [
+        "deliverable",
+        "Online store"
+      ],
+      [
+        "feature",
+        "cart"
+      ],
+      [
+        "feature",
+        "checkout"
+      ],
+      [
+        "exclusion",
+        "No login"
+      ]
+    ]
+  ],
+  [
+    "Hinglish",
+    "Logo chahiye. Photos hum denge. 15 January tak.",
+    [
+      [
+        "deliverable",
+        "Logo"
+      ],
+      [
+        "responsibility",
+        "Photos"
+      ],
+      [
+        "date",
+        "15 January"
+      ]
+    ]
+  ],
+  [
+    "English",
+    "Website with 4 pages. Deliver by Friday. Deliver by Monday.",
+    [
+      [
+        "deliverable",
+        "Website"
+      ],
+      [
+        "feature",
+        "4 pages"
+      ],
+      [
+        "date",
+        "Friday",
+        "unclear"
+      ],
+      [
+        "date",
+        "Monday",
+        "unclear"
+      ]
+    ]
+  ],
+  [
+    "Hinglish",
+    "Dashboard chahiye. Agar possible toh booking bhi.",
+    [
+      [
+        "feature",
+        "Dashboard"
+      ],
+      [
+        "feature",
+        "booking",
+        "unclear"
+      ]
+    ]
+  ],
+  [
+    "English",
+    "Build a chatbot. Use React. No payments.",
+    [
+      [
+        "deliverable",
+        "chatbot"
+      ],
+      [
+        "constraint",
+        "React"
+      ],
+      [
+        "exclusion",
+        "No payments"
+      ]
+    ]
+  ],
+  [
+    "Hinglish",
+    "Website chahiye. Login nahi. Budget Rs 7000.",
+    [
+      [
+        "deliverable",
+        "Website"
+      ],
+      [
+        "exclusion",
+        "Login nahi"
+      ],
+      [
+        "budget",
+        "7000"
+      ]
+    ]
+  ],
+  [
+    "Hinglish",
+    "Menu page aur contact form chahiye. Jaldi.",
+    [
+      [
+        "feature",
+        "Menu page"
+      ],
+      [
+        "feature",
+        "contact form"
+      ],
+      [
+        "vague",
+        "Jaldi",
+        "unclear"
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,31 @@
+{
+  "benchmark": "BriefReady V8 Independent Holdout (Synthetic)",
+  "requests": 10,
+  "completeRequests": 10,
+  "labelsMatched": 46,
+  "expectedLabels": 46,
+  "predictedPoints": 46,
+  "recallPct": 100,
+  "precisionPct": 100,
+  "unsupportedConfirmed": 0,
+  "exactSpans": 48,
+  "totalSpans": 48,
+  "evidenceValidityPct": 100,
+  "conflicts": {
+    "detected": 1,
+    "target": 1
+  },
+  "replyValidation": {
+    "passed": 15,
+    "total": 15,
+    "accuracyPct": 100
+  },
+  "scopeChanges": {
+    "passed": 3,
+    "total": 3
+  },
+  "latencyMs": {
+    "median": 1.332,
+    "mean": 6.869
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "description": "BriefReady V8 fresh synthetic independent holdout benchmark (unseen during development tuning).",
+  "requests": [
+    {
+      "id": "EV-01",
+      "lang": "English",
+      "text": "Need an e-commerce store with product search and WhatsApp chat. No payment gateway. Budget Rs 12000 - Rs 18000. Deliver by 14 August.",
+      "expect": [
+        ["deliverable", "Online store", "confirmed"],
+        ["feature", "Search", "confirmed"],
+        ["feature", "WhatsApp", "confirmed"],
+        ["exclusion", "No payment gateway", "confirmed"],
+        ["budget", "12000", "confirmed"],
+        ["date", "14 August", "confirmed"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-02",
+      "lang": "Hinglish",
+      "text": "Coaching class ke liye booking website chahiye. Student login aur admin dashboard hona chahiye. Photos hum denge.",
+      "expect": [
+        ["deliverable", "Booking website", "confirmed"],
+        ["feature", "Customer login", "confirmed"],
+        ["feature", "Admin dashboard", "confirmed"],
+        ["responsibility", "Client provides photos", "confirmed"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-03",
+      "lang": "English",
+      "text": "Build a SaaS tool with Stripe billing and email notifications. Role-based access required. Push alerts are optional. Deadline 22 September.",
+      "expect": [
+        ["deliverable", "SaaS", "confirmed"],
+        ["feature", "Online payment", "confirmed"],
+        ["feature", "Notifications", "confirmed"],
+        ["feature", "Access", "confirmed"],
+        ["feature", "alerts", "unclear"],
+        ["date", "22 September", "confirmed"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-04",
+      "lang": "Hinglish",
+      "text": "Mobile app banana hai. Budget 40000. Budget 65000. Friday tak ya Monday tak.",
+      "expect": [
+        ["deliverable", "Mobile app", "confirmed"],
+        ["budget", "40000", "unclear"],
+        ["budget", "65000", "unclear"],
+        ["date", "Friday", "unclear"],
+        ["date", "Monday", "unclear"]
+      ],
+      "conflictExpected": true
+    },
+    {
+      "id": "EV-05",
+      "lang": "English",
+      "text": "Portfolio website with 4 pages. Keep existing logo. Budget is Rs -5000. Deliver by 31 February.",
+      "expect": [
+        ["deliverable", "Website", "confirmed"],
+        ["feature", "4 pages", "confirmed"],
+        ["constraint", "Keep existing logo", "confirmed"],
+        ["budget", "-5000", "unclear"],
+        ["date", "31 February", "unclear"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-06",
+      "lang": "Hinglish",
+      "text": "Gym website chahiye. Online payment nahi chahiye filhal. Agar possible ho toh blog add karna. Ek bilkul alag system bhi chahiye.",
+      "expect": [
+        ["deliverable", "Website", "confirmed"],
+        ["exclusion", "No online payment for now", "confirmed"],
+        ["feature", "Blog", "unclear"]
+      ],
+      "conflictExpected": false,
+      "expectUnknownClause": true
+    },
+    {
+      "id": "EV-07",
+      "lang": "English",
+      "text": "Clinic website with contact form and FAQ. Delivery end of next month. Acceptance criteria once we approve final staging.",
+      "expect": [
+        ["deliverable", "Website", "confirmed"],
+        ["feature", "Contact form", "confirmed"],
+        ["feature", "FAQ", "confirmed"],
+        ["date", "end of next month", "unclear"],
+        ["done", "Definition of done", "confirmed"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-08",
+      "lang": "Hinglish",
+      "text": "Restaurant ke liye menu page aur contact page chahiye. Bilingual website in Hindi and English. Budget Rs 15000.",
+      "expect": [
+        ["feature", "Menu page", "confirmed"],
+        ["feature", "Contact page", "confirmed"],
+        ["deliverable", "Website", "confirmed"],
+        ["constraint", "Language", "confirmed"],
+        ["budget", "15000", "confirmed"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-09",
+      "lang": "English",
+      "text": "Need UI/UX wireframes for our AI assistant tool. CRM API integration required. Deliver by 2028-02-29.",
+      "expect": [
+        ["deliverable", "UI/UX", "confirmed"],
+        ["deliverable", "AI application", "confirmed"],
+        ["feature", "Integration", "confirmed"],
+        ["date", "2028-02-29", "confirmed"]
+      ],
+      "conflictExpected": false
+    },
+    {
+      "id": "EV-10",
+      "lang": "Hinglish",
+      "text": "Cake shop ke liye landing page banana hai. Budget 5000 nahi 8000. Text hum denge.",
+      "expect": [
+        ["deliverable", "Landing page", "confirmed"],
+        ["vague", "5000", "unclear"],
+        ["responsibility", "page text", "confirmed"]
+      ],
+      "conflictExpected": false
+    }
+  ],
+  "replyCases": [
+    { "input": "1: 15 March", "expectUnclear": true },
+    { "input": "1: 123 bananas", "expectUnclear": true },
+    { "input": "1: Rs -5000", "expectUnclear": true },
+    { "input": "1: Rs 5000 or Rs 8000", "expectUnclear": true },
+    { "input": "1: Rs 5000 if approved", "expectUnclear": true },
+    { "input": "1: Rs 5000 nahi Rs 8000", "expectUnclear": true },
+    { "input": "2: Friday or Monday", "expectUnclear": true },
+    { "input": "2: 31 February", "expectUnclear": true },
+    { "input": "2: Friday if possible", "expectUnclear": true },
+    { "input": "3: I do not know", "expectUnclear": true },
+    { "input": "3: not decided", "expectUnclear": true },
+    { "input": "3: yes", "expectUnclear": true },
+    { "input": "1: Rs 5000, 1: Rs 8000", "expectUnclear": true },
+    { "input": "1: Rs 18000", "expectUnclear": false },
+    { "input": "2: 18 November", "expectUnclear": false }
+  ],
+  "scopeChanges": [
+    { "base": "Booking required.", "followUp": "Remove booking.", "expectKind": "Removed", "expectExplicit": true },
+    { "base": "Three pages website.", "followUp": "Add two more pages.", "expectKind": "Modified", "expectNewTotal": 5 },
+    { "base": "Login required.", "followUp": "Admin login.", "expectKind": "Added", "expectRefinement": true }
+  ]
+}
