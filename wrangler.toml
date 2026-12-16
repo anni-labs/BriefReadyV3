@@ -1,0 +1,14 @@
+name = "briefready-proxy"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+[vars]
+DAILY_LIMIT = "100"
+# Supply ALLOWED_ORIGIN and GEMINI_MODEL for your site before deploying.
+[[durable_objects.bindings]]
+name = "QUOTA"
+class_name = "Quota"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Quota"]
+[observability]
+enabled = false

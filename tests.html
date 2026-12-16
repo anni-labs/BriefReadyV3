@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady tests</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>(function(){try{var t=localStorage.getItem("briefready.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<style>
+  .t-ok { color: var(--ok-ink); font-weight: 700; } .t-bad { color: var(--bad-ink); font-weight: 700; }
+  .req { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface); }
+  .req summary { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .req ul { margin: 8px 0 0; padding-left: 20px; } .req li { margin: 2px 0; font-size: .92rem; }
+  .req .txt { color: var(--muted); font-size: .9rem; margin: 6px 0 0; overflow-wrap: anywhere; }
+  table { overflow-wrap:anywhere; border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-row">
+  <a class="brand" href="index.html" aria-label="BriefReady, back to the tool"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="brand-name">BriefReady tests</span></a>
+  <div class="nav-tools"><a class="btn" href="index.html">Back to the tool</a></div>
+</div></header>
+<main class="wrap" id="main" style="padding-top:28px;padding-bottom:40px;display:grid;gap:20px">
+  <section class="card">
+    <h1>BriefReady test results</h1>
+    <div id="summary"></div>
+    <p class="hint">The original 42 requests, including the former H holdout, are development regressions. They test the original five checklist fields. V7 project-specific decisions, replies and security have separate automated tests. The fixtures are AI-assisted synthetic examples.</p>
+  </section>
+  <section class="card">
+    <h3>1. Labelled requests</h3>
+    <p class="hint">Each check compares the tool's output with what a careful person decided is right. “Wrong Confirmed” counts a point or checklist row that should have been Unclear but was shown as Confirmed. That is the mistake that hurts a freelancer most.</p>
+    <div id="requests"></div>
+  </section>
+  <section class="card">
+    <h3>2. Fake AI replies that must be caught</h3>
+    <p class="hint">These are replies a careless AI could send. The checks in validator.js must throw each one out, or label it correctly.</p>
+    <table><thead><tr><th>Result</th><th>Case</th><th>What happened</th></tr></thead><tbody id="fake"></tbody></table>
+  </section>
+</main>
+<script src="words.js"></script>
+<script src="privacy.js"></script>
+<script src="rules.js"></script>
+<script src="validator.js"></script>
+<script src="trust.js"></script>
+<script src="questions.js"></script>
+<script src="testdata.js"></script>
+<script src="api.js"></script>
+<script src="tests.js"></script>
+<script>
+(function () {
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var r = BR.runRequestTests(), f = BR.runFakeAiTests(), audit=BR.runAuditRegression();
+  var s = document.getElementById('summary');
+  var langs = Object.keys(r.byLang).map(function (k) { return k + ': ' + r.byLang[k].ok + ' of ' + r.byLang[k].requests + ' requests fully right'; }).join('. ');
+  [ r.requestsOk + ' of ' + r.results.length + ' requests fully right (' + r.passed + ' of ' + r.checks + ' checks). ' + langs + '.',
+    audit.passed+' of '+audit.total+' original audit regressions passed.',
+    'Wrong Confirmed: ' + r.wrongConfirmed + '.',
+    'Fake AI replies caught: ' + f.passed + ' of ' + f.total + '.'
+  ].forEach(function (t) { s.appendChild(el('p', null, t)); });
+
+  var box = document.getElementById('requests');
+  r.results.forEach(function (x) {
+    var d = el('details', 'req'); if (!x.ok) d.open = true;
+    var sm = el('summary'); sm.appendChild(el('span', x.ok ? 't-ok' : 't-bad', x.ok ? 'PASS' : 'FAIL'));
+    sm.appendChild(el('strong', null, x.id + ' (' + x.lang + ')')); sm.appendChild(el('span', null, x.passed + ' of ' + x.total + ' checks'));
+    d.appendChild(sm); d.appendChild(el('p', 'txt', x.text));
+    var ul = el('ul'); x.checks.forEach(function (c) { var li = el('li'); li.appendChild(el('span', c.ok ? 't-ok' : 't-bad', c.ok ? '✓ ' : '✕ ')); li.appendChild(document.createTextNode(c.label + (c.ok || !c.detail ? '' : ' - ' + c.detail))); ul.appendChild(li); });
+    d.appendChild(ul); box.appendChild(d);
+  });
+  var tb = document.getElementById('fake');
+  f.results.forEach(function (x) {
+    var tr = el('tr'); tr.appendChild(el('td', x.ok ? 't-ok' : 't-bad', x.ok ? 'PASS' : 'FAIL')); tr.appendChild(el('td', null, x.id + ' ' + x.name)); tr.appendChild(el('td', null, x.what)); tb.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

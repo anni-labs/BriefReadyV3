@@ -1,0 +1,17 @@
+{
+  "name": "briefready",
+  "private": true,
+  "version": "10.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node qa/core.cjs && node qa/product.cjs && node qa/v8-logic.cjs && node qa/v8-eval.cjs && node qa/worker.mjs && node qa/release.cjs && node qa/v81-logic.cjs && node qa/v81-worker.mjs && node qa/v9-cross-eval.cjs && node qa/v9-features.cjs && node --test qa/audit.cjs",
+    "ci": "npm test && node qa/smoke.cjs && node qa/browser.cjs && node qa/security.cjs && node qa/v81-browser.cjs && node qa/v81-layout.cjs && node qa/v83-scroll.cjs && node qa/v9-browser.cjs && node qa/v10-browser.cjs",
+    "benchmark": "node qa/benchmark.cjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.0"
+  }
+}
