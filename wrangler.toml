@@ -1,9 +1,11 @@
 name = "briefready-proxy"
 main = "worker.js"
 compatibility_date = "2026-06-01"
+compatibility_flags = ["fetch_redirect_error"]
 [vars]
 DAILY_LIMIT = "100"
-# Supply ALLOWED_ORIGIN and GEMINI_MODEL for your site before deploying.
+ALLOWED_ORIGIN = "https://anni-labs.github.io"
+GEMINI_MODEL = "gemini-3.1-flash-lite"
 [[durable_objects.bindings]]
 name = "QUOTA"
 class_name = "Quota"
