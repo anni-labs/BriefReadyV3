@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>BriefReady · Project questions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#201b13;font:16px/1.55 system-ui,sans-serif}
+main{max-width:750px;margin:auto;padding:24px 18px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:730}
+header b:before{content:'✓';background:#ffbd28;border-radius:100%;padding:4px 8px;margin-right:8px}
+h1{font-size:clamp(32px,6vw,53px);letter-spacing:-.05em;line-height:1.08;margin-bottom:10px}
+progress{accent-color:#227048;width:100%;height:9px}fieldset,section{border:1px solid #d5cebf;border-radius:15px;margin:28px 0;padding:20px;background:#fffdf7;min-width:0}
+legend{font-weight:720;background:#fffdf7;border:1px solid #d5cebf;border-radius:10px;padding:9px 12px;max-width:100%;overflow-wrap:anywhere}
+legend span{color:#775000;margin-right:12px;font-variant-numeric:tabular-nums}
+label{display:block}label.choice{padding:10px;background:#f6f2e9;border-radius:6px;margin-bottom:6px;cursor:pointer;overflow-wrap:anywhere}
+input[type=radio]{margin-right:12px;accent-color:#21754b}.write{font-size:14px;font-weight:600;margin-top:10px}
+input[type=text],textarea{font:16px/1.5 system-ui;display:block;color:#201b13;width:100%;padding:11px;border:1px solid #988f7d;border-radius:7px;margin-top:6px;background:white}
+button{font:inherit;font-weight:650;background:#ffbd28;border:1px solid #c79000;padding:10px 14px;border-radius:8px;margin:12px 6px 0 0;cursor:pointer}
+button+button{background:transparent;border-color:#988f7d}button:disabled{opacity:.6;cursor:default}h2{margin-top:0}#status{color:#195738}
+</style></head><body data-round="2lvker"><main>
+<header><b>BriefReady</b><span id="count"></span></header><progress id="progress" aria-label="Questions answered" max="3"></progress>
+<h1>Let’s clarify your project.</h1>
+<p>Answer what you know and skip anything you’re unsure about. Nothing is sent automatically. Download your answers or copy them before closing this page.</p>
+<fieldset data-number="1"><legend><span>1</span>What amount or range and currency can we plan for?</legend><label class="write">Your answer<input type="text" maxlength="1000" autocomplete="off"></label></fieldset><fieldset data-number="2"><legend><span>2</span>When must the project be delivered?</legend><label class="write">Your answer<input type="text" maxlength="1000" autocomplete="off"></label></fieldset><fieldset data-number="3"><legend><span>3</span>What will count as completed work?</legend><label class="choice"><input type="radio" name="q3" value="A">Client approves final delivery</label><label class="write">Or write your own answer<input type="text" maxlength="1000" autocomplete="off"></label></fieldset>
+<section><h2>Your reply</h2><label>Check the answers below, then return them to your project contact.<textarea readonly rows="5" id="output"></textarea></label>
+<button id="download" type="button">Download reply</button><button id="copy" type="button">Copy answers</button>
+<p id="status" role="status"></p></section></main><script>(function questionnaire(){
+    const $=id=>document.getElementById(id), fields=[...document.querySelectorAll('fieldset')];
+    function update(){
+      const lines=[];
+      for(const f of fields){
+        const v=f.querySelector('input[type=text]').value.trim()||f.querySelector(':checked')?.value;
+        if(v) lines.push(f.dataset.number+': '+v);
+      }
+      $('count').textContent=lines.length+' of '+fields.length+' answered';
+      $('progress').value=lines.length;
+      $('output').value=lines.join('\n');
+      $('status').textContent='';
+      const oversize=$('output').value.length>6000;
+      if(oversize)$('status').textContent='Please shorten your answers to 6,000 characters in total.';
+      $('download').disabled=$('copy').disabled=oversize||!lines.length;
+    }
+    document.addEventListener('input',e=>{
+      const group=e.target.closest('fieldset');
+      if(!group)return;
+      if(e.target.type==='radio')group.querySelector('input[type=text]').value='';
+      else group.querySelectorAll('input[type=radio]').forEach(n=>n.checked=false);
+      update();
+    });
+    $('download').onclick=()=>{
+      const data='BriefReady round '+document.body.dataset.round+'\n'+$('output').value;
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
+      a.download='BriefReady-reply.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+      $('status').textContent='Send the downloaded text file back to the person who shared this form.';
+    };
+    $('copy').onclick=async()=>{
+      try{await navigator.clipboard.writeText($('output').value);$('status').textContent='Copied. Paste the answers into your reply.';}
+      catch{$('output').select();$('status').textContent='Copy the selected text and paste it into your reply.'}
+    };
+    update();
+  })();</script></body></html>
